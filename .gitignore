@@ -1,0 +1,7 @@
+.ansible/
+.cache/
+.venv/
+artifacts/
+tmp/
+*.retry
+*.swp
