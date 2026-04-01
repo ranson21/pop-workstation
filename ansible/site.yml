@@ -1,0 +1,55 @@
+---
+- name: Apply local workstation configuration
+  hosts: local
+  gather_facts: true
+  become: false
+
+  tasks:
+    - name: Ensure common config directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ workstation_home }}/.config"
+        - "{{ workstation_home }}/.config/Code/User"
+        - "{{ workstation_home }}/.local/bin"
+
+    - name: Set default shell to zsh for current user
+      become: true
+      ansible.builtin.user:
+        name: "{{ workstation_user }}"
+        shell: "{{ workstation_shell }}"
+
+    - name: Install user gitconfig
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../dotfiles/git/.gitconfig"
+        dest: "{{ workstation_home }}/.gitconfig"
+        mode: "0644"
+
+    - name: Install zshrc
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../dotfiles/shell/.zshrc"
+        dest: "{{ workstation_home }}/.zshrc"
+        mode: "0644"
+
+    - name: Install vimrc
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../dotfiles/vim/.vimrc"
+        dest: "{{ workstation_home }}/.vimrc"
+        mode: "0644"
+
+    - name: Install VS Code settings if present
+      ansible.builtin.copy:
+        src: "{{ vscode_settings_src }}"
+        dest: "{{ workstation_home }}/.config/Code/User/settings.json"
+        mode: "0644"
+      ignore_errors: true
+
+    - name: Install VS Code keybindings if present
+      ansible.builtin.copy:
+        src: "{{ vscode_keybindings_src }}"
+        dest: "{{ workstation_home }}/.config/Code/User/keybindings.json"
+        mode: "0644"
+      ignore_errors: true
+

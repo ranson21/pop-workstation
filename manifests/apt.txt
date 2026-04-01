@@ -1,0 +1,56 @@
+# Core CLI and build tools
+ansible
+apt-transport-https
+bat
+build-essential
+ca-certificates
+clang
+clang-format
+cmake
+curl
+direnv
+fd-find
+fzf
+gcc
+gdb
+git
+gnupg
+jq
+make
+ripgrep
+software-properties-common
+tmux
+unzip
+vim
+wget
+xz-utils
+zip
+zsh
+
+# Language and runtime packages
+python3
+python3-pip
+python3-venv
+python3-dev
+rbenv
+ruby-build
+
+# Desktop and system
+flatpak
+gnome-software-plugin-flatpak
+
+# Vendor packages provided after repo setup
+1password
+code
+docker-ce
+docker-ce-cli
+containerd.io
+docker-buildx-plugin
+docker-compose-plugin
+gh
+google-chrome-stable
+google-cloud-cli
+packer
+terraform
+steam-installer
+

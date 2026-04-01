@@ -1,0 +1,11 @@
+ms-python.python
+ms-python.vscode-pylance
+golang.go
+rust-lang.rust-analyzer
+redhat.vscode-yaml
+hashicorp.terraform
+ms-azuretools.vscode-docker
+github.vscode-github-actions
+github.copilot
+eamodio.gitlens
+
