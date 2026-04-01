@@ -1,7 +1,155 @@
 {
+  "git.detectSubmodules": false,
+  "[javascript]": {
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.formatOnSave": true
+  },
+  "[java]": {
+    "editor.formatOnSave": true
+  },
+  "[sql]": {
+    "editor.formatOnSave": false
+  },
+  "terminal.integrated.shell.osx": "zsh",
+  "terminal.integrated.fontFamily": "MesloLGM Nerd Font",
+  "editor.tabSize": 2,
+  "editor.selectionClipboard": false,
+  "editor.detectIndentation": false,
+  "editor.fontFamily": "Menlo, Monaco, 'Courier New', monospace, Roboto Mono for Powerline, Menlo for Powerline",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "workbench.sideBar.location": "left",
+  "breadcrumbs.enabled": true,
+  "git.autofetch": true,
+  "vim.easymotion": true,
+  "vim.incsearch": true,
+  "vim.useSystemClipboard": true,
+  "vim.useCtrlKeys": true,
+  "vim.hlsearch": true,
+  "vim.surround": true,
+  "vim.handleKeys": {
+    "<C-d>": true,
+    "<C-k>": false,
+    "<C-c>": false,
+    "<C-u>": false,
+    "<C-v>": false,
+    "<C-x>": false,
+    "<C-a>": false,
+    "<C-f>": false,
+    "<C-h>": false
+  },
+  "vim.visualModeKeyBindingsNonRecursive": [
+    {
+      "before": [">"],
+      "commands": ["editor.action.indentLines"]
+    },
+    {
+      "before": ["<"],
+      "commands": ["editor.action.outdentLines"]
+    }
+  ],
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "editor.snippetSuggestions": "top",
+  "emmet.includeLanguages": {
+    "ejs": "html"
+  },
+  "workbench.iconTheme": "material-icon-theme",
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.suggestSelection": "first",
+  "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+  "[ejs]": {},
+  "sync.gist": "2d61cc4fc80d8dc5b958678f976ff2a8",
+  "editor.linkedEditing": true,
+  "workbench.startupEditor": "none",
+  "liveServer.settings.root": "/build",
+  "[python]": {
+    "editor.formatOnType": true,
+    "editor.defaultFormatter": "ms-python.black-formatter"
+  },
+  "[dockerfile]": {
+    "editor.defaultFormatter": "foxundermoon.shell-format"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[rust]": {
+    "editor.semanticHighlighting.enabled": false,
+    "editor.defaultFormatter": "rust-lang.rust-analyzer"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "security.workspace.trust.untrustedFiles": "open",
+  "[shellscript]": {
+    "editor.defaultFormatter": "shakram02.bash-beautify"
+  },
+  "git.openRepositoryInParentFolders": "always",
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
   "editor.formatOnSave": true,
-  "files.trimTrailingWhitespace": true,
-  "files.insertFinalNewline": true,
-  "terminal.integrated.defaultProfile.linux": "zsh"
+  "window.restoreFullscreen": true,
+  "window.newWindowDimensions": "maximized",
+  "cSpell.userWords": ["godoc"],
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "go.toolsManagement.autoUpdate": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "terminal.integrated.profiles.windows": {
+    "GitBash": {
+      "path": [
+        "C:\\Users\\abigail\\AppData\\Local\\Programs\\Git\\bin\\bash.exe"
+      ],
+      "icon": "terminal-bash"
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "GitBash",
+  "makefile.configureOnOpen": true,
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
+  "clangd.detectExtensionConflicts": false,
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.accessibilitySupport": "off",
+  "java.debug.settings.forceBuildBeforeLaunch": false,
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "java.project.importOnFirstTimeStartup": "interactive",
+  "java.configuration.updateBuildConfiguration": "manual",
+  "java.autobuild.enabled": false,
+  "files.watcherExclude": {
+    "**/.git/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.next/**": true,
+    "**/.venv/**": true,
+    "**/coverage/**": true,
+    "**/.cache/**": true
+  },
+  "search.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/.venv": true,
+    "**/coverage": true,
+    "**/.cache": true
+  },
+  "workbench.colorTheme": "Material Theme Darker"
 }
-

@@ -1,2 +1,51 @@
-[]
-
+// Empty
+[
+  {
+    "key": "ctrl+shift+` ctrl+shift+`",
+    "command": "workbench.action.selectTheme"
+  },
+  {
+    "key": "ctrl+`",
+    "command": "-workbench.action.selectTheme"
+  },
+  {
+    "key": "ctrl+shift+= ctrl+shift+=",
+    "command": "workbench.action.reopenClosedEditor"
+  },
+  {
+    "key": "ctrl+shift+t",
+    "command": "-workbench.action.reopenClosedEditor"
+  },
+  {
+    "key": "ctrl+shift+- ctrl+shift",
+    "command": "java.test.goToTest",
+    "when": "editorTextFocus && java:testRunnerActivated"
+  },
+  {
+    "key": "ctrl+shift+t",
+    "command": "-java.test.goToTest",
+    "when": "editorTextFocus && java:testRunnerActivated"
+  },
+  {
+    "key": "ctrl+shift+t",
+    "command": "go.test.coverage"
+  },
+  {
+    "key": "ctrl+shift+=",
+    "command": "workbench.action.openPreviousEditorFromHistory",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+e",
+    "command": "-workbench.action.openPreviousEditorFromHistory",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+shift+-",
+    "command": "workbench.action.quickOpen"
+  },
+  {
+    "key": "ctrl+e",
+    "command": "-workbench.action.quickOpen"
+  }
+]
