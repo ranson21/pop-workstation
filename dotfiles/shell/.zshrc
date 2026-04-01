@@ -2,7 +2,7 @@
 export PATH=$HOME/bin:$HOME/.local/bin:$PATH
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="abby"
-plugins=(git colorize zsh-syntax-highlighting)
+plugins=(git gh colorize zsh-syntax-highlighting)
 source "$ZSH/oh-my-zsh.sh"
 
 if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
