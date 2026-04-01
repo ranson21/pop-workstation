@@ -1,0 +1,11 @@
+# Communication
+slack
+
+# Email
+thunderbird
+
+# Browser
+firefox
+
+# Dev
+sqlc

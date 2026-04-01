@@ -48,8 +48,12 @@ check_cmd "java" "command -v java"
 check_cmd "sdk" "command -v sdk || [[ -s $HOME/.sdkman/bin/sdkman-init.sh ]]"
 check_cmd "ruby" "command -v ruby"
 check_cmd "rbenv" "command -v rbenv"
-check_cmd "postman" "flatpak list --app 2>/dev/null | grep -q com.getpostman.Postman"
+check_cmd "postman" "flatpak list --app 2>/dev/null | grep -q com.getpostman.Postman || snap list 2>/dev/null | grep -q postman"
 check_cmd "claude" "command -v claude"
+check_cmd "stripe" "command -v stripe"
+check_cmd "session-manager-plugin" "command -v session-manager-plugin"
+check_cmd "pyenv" "[[ -d $HOME/.pyenv ]]"
+check_cmd "vim-plugins" "[[ -d $HOME/.vim/pack/dev/start/nerdtree ]]"
 
 cat <<'EOF'
 

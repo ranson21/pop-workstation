@@ -34,5 +34,24 @@ if ! command -v terragrunt >/dev/null 2>&1; then
   rm -f /tmp/terragrunt
 fi
 
+# AWS Session Manager Plugin
+if ! command -v session-manager-plugin >/dev/null 2>&1; then
+  tmpdir="$(mktemp -d)"
+  curl -fsSL "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" \
+    -o "$tmpdir/session-manager-plugin.deb"
+  sudo dpkg -i "$tmpdir/session-manager-plugin.deb"
+  rm -rf "$tmpdir"
+fi
+
+# Stripe CLI
+if ! command -v stripe >/dev/null 2>&1; then
+  curl -fsSL https://packages.stripe.dev/api/security/keypair/stripe-cli-gpg/public \
+    | sudo gpg --dearmor -o /etc/apt/keyrings/stripe.gpg
+  printf 'deb [signed-by=/etc/apt/keyrings/stripe.gpg] https://packages.stripe.dev/stripe-cli-debian-local stable main\n' \
+    | sudo tee /etc/apt/sources.list.d/stripe.list >/dev/null
+  sudo apt-get update
+  sudo apt-get install -y stripe
+fi
+
 echo "Cloud and devops tooling installed."
 

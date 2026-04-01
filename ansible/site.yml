@@ -39,6 +39,12 @@
         dest: "{{ workstation_home }}/.vimrc"
         mode: "0644"
 
+    - name: Install Vim plugins
+      ansible.builtin.script:
+        cmd: "{{ playbook_dir }}/../scripts/install_vim_plugins.sh"
+      args:
+        creates: "{{ workstation_home }}/.vim/pack/dev/start/nerdtree"
+
     - name: Install VS Code settings if present
       ansible.builtin.copy:
         src: "{{ vscode_settings_src }}"

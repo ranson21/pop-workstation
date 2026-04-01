@@ -1,6 +1,8 @@
 [user]
     name = Your Name
     email = you@example.com
+    # Set your SSH signing key after restore:
+    # signingkey = ~/.ssh/sign_KEY.pub
 
 [init]
     defaultBranch = main
@@ -8,6 +10,16 @@
 [pull]
     rebase = false
 
+[push]
+    autoSetupRemote = true
+
 [core]
     editor = code --wait
 
+# SSH commit signing. Uncomment and set signingkey above to enable.
+# [gpg]
+#     format = ssh
+# [commit]
+#     gpgsign = true
+# [gpg "ssh"]
+#     allowedSignersFile = ~/.config/git/allowed_signers

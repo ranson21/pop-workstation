@@ -19,6 +19,9 @@ jq
 make
 ripgrep
 software-properties-common
+neofetch
+protobuf-compiler
+qemu-system-x86
 tmux
 unzip
 vim
@@ -26,6 +29,8 @@ wget
 xz-utils
 zip
 zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
 
 # Language and runtime packages
 python3

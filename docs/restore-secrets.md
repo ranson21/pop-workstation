@@ -6,8 +6,32 @@ Complete these after the bootstrap, not before.
 
 - copy `~/.ssh`
 - copy `~/.gnupg`
-- restore Git signing setup if used
 - restore private certificate authorities if used
+
+### Git SSH commit signing
+
+After restoring `~/.ssh`, uncomment and fill in the signing block in `~/.gitconfig`:
+
+```ini
+[user]
+    signingkey = ~/.ssh/sign_KEY.pub
+[gpg]
+    format = ssh
+[commit]
+    gpgsign = true
+[gpg "ssh"]
+    allowedSignersFile = ~/.config/git/allowed_signers
+```
+
+Create `~/.config/git/allowed_signers` containing your public signing key:
+
+```
+you@example.com ssh-ed25519 AAAA... comment
+```
+
+### GitHub token
+
+Do not put `GITHUB_TOKEN` in `~/.zshrc`. Run `gh auth login` instead — `gh` will supply the token to git automatically. If a project explicitly requires the env var, set it in the project's `.env` and load it with `direnv`.
 
 ## Cloud
 

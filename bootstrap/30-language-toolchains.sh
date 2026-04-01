@@ -8,7 +8,26 @@ GO_VERSION="${GO_VERSION:-1.24.2}"
 POETRY_INSTALL_URL="${POETRY_INSTALL_URL:-https://install.python-poetry.org}"
 
 sudo apt-get update
-sudo apt-get install -y golang-go python3-pip python3-venv python3-dev pipx
+sudo apt-get install -y \
+  golang-go \
+  python3-pip \
+  python3-venv \
+  python3-dev \
+  pipx \
+  make \
+  build-essential \
+  libssl-dev \
+  zlib1g-dev \
+  libbz2-dev \
+  libreadline-dev \
+  libsqlite3-dev \
+  libncursesw5-dev \
+  xz-utils \
+  tk-dev \
+  libxml2-dev \
+  libxmlsec1-dev \
+  libffi-dev \
+  liblzma-dev
 
 if ! command -v rustup >/dev/null 2>&1; then
   curl -fsSL https://sh.rustup.rs | sh -s -- -y
@@ -37,6 +56,11 @@ if ! command -v poetry >/dev/null 2>&1; then
 fi
 
 pipx ensurepath || true
+
+# pyenv — Python version management
+if [[ ! -d "$HOME/.pyenv" ]]; then
+  curl -fsSL https://pyenv.run | bash
+fi
 
 # sdkman — JVM ecosystem (Java, Kotlin, Groovy, Scala, etc.)
 if [[ ! -d "$HOME/.sdkman" ]]; then

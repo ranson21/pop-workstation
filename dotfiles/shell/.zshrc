@@ -39,19 +39,22 @@ export PF="$HOME/workspace/portfolio"
 export PF_REPOS="$HOME/workspace/portfolio/environments/global/repos"
 export PF_MODS="$HOME/workspace/portfolio/assets/modules"
 export GOPATH="$HOME/go"
-
-source "$HOME/.cargo/env" 2>/dev/null || true
-export PATH="$HOME/.cargo/bin:$PATH"
-export PATH="$PATH:$GOPATH/bin:${GOROOT:-}/bin"
-export PATH="$PATH:$(go env GOPATH 2>/dev/null)/bin"
-
+export GO111MODULE=auto
 export EDITOR='vim'
 export ARCHFLAGS="-arch x86_64"
 export SSH_KEY_PATH="$HOME/.ssh/rsa_id"
-export NVM_DIR="$HOME/.nvm"
-export GO111MODULE=auto
 DEFAULT_USER="$(whoami)"
 
+# Cargo / Rust
+source "$HOME/.cargo/env" 2>/dev/null || true
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# Go
+export PATH="$PATH:$GOPATH/bin:${GOROOT:-}/bin"
+export PATH="$PATH:$(go env GOPATH 2>/dev/null)/bin"
+
+# NVM / Node
+export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
@@ -59,7 +62,7 @@ autoload -U add-zsh-hook
 autoload -U bashcompinit
 bashcompinit
 
-eval "$(register-python-argcomplete pipx)"
+eval "$(register-python-argcomplete pipx 2>/dev/null)" 2>/dev/null || true
 
 load-nvmrc() {
   local node_version="$(nvm version 2>/dev/null)"
@@ -78,3 +81,30 @@ load-nvmrc() {
 }
 add-zsh-hook chpwd load-nvmrc
 load-nvmrc
+
+# pyenv
+export PYENV_ROOT="$HOME/.pyenv"
+if [[ -d "$PYENV_ROOT" ]]; then
+  export PATH="$PYENV_ROOT/bin:$PATH"
+  eval "$(pyenv init --path)"
+  eval "$(pyenv init -)"
+fi
+
+# rbenv
+if command -v rbenv >/dev/null 2>&1; then
+  eval "$(rbenv init - zsh)"
+fi
+
+# sdkman
+export SDKMAN_DIR="$HOME/.sdkman"
+# shellcheck disable=SC1091
+[[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+
+# SSH agent — start once per login session; add default keys silently
+if [ -z "$SSH_AUTH_SOCK" ]; then
+  eval "$(ssh-agent -s)" >/dev/null
+  ssh-add 2>/dev/null || true
+fi
+
+# GITHUB_TOKEN — do not hardcode here; use `gh auth login` and let gh supply the token.
+# If a project requires GITHUB_TOKEN, set it in the project's .env and load it with direnv.

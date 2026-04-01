@@ -96,7 +96,12 @@ Installs all packages from `manifests/apt.txt`.
 ```bash
 ./bootstrap/30-language-toolchains.sh
 ```
-Installs: Go, Rust (rustup), Node (nvm), Python Poetry, Java (sdkman), Ruby (rbenv).
+Installs: Go, Rust (rustup), Node (nvm), Python + Poetry + pyenv, Java (sdkman), Ruby (rbenv).
+
+```bash
+./bootstrap/35-snaps.sh
+```
+Installs snaps from `manifests/snaps.txt`: Firefox, Slack, Thunderbird, sqlc.
 
 ```bash
 ./bootstrap/40-gui-apps.sh
@@ -106,7 +111,7 @@ Installs: 1Password, VS Code, Chrome, Steam, Postman (Flatpak).
 ```bash
 ./bootstrap/50-cloud-devops.sh
 ```
-Installs: Docker, Terraform, Terragrunt, Packer, Ansible, AWS CLI, gcloud.
+Installs: Docker, Terraform, Terragrunt, Packer, Ansible, AWS CLI, gcloud, Session Manager Plugin, Stripe CLI.
 
 ```bash
 ./bootstrap/55-ai-clis.sh
@@ -203,10 +208,12 @@ ansible/            dotfile configuration, run after bootstrap
 manifests/          source-of-truth package lists
   apt.txt
   flatpak.txt
+  snaps.txt
   vscode-extensions.txt
 scripts/
   validate.sh
   install_vscode_extensions.sh
+  install_vim_plugins.sh
 dotfiles/           zshrc, vimrc, gitconfig, VS Code settings
 docs/
   restore-secrets.md
