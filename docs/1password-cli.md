@@ -28,3 +28,19 @@ Use the `op` command-line tool to fetch API tokens and other secrets instead of 
    `op` will prompt you for your master password the first time you use it in a session.
 
 If you add helper scripts or aliases that mention secret names, sanitize them before committing by replacing actual tokens with placeholders or referencing this doc instead.
+
+## GitHub CLI integration
+
+The 1Password CLI includes a `gh` plugin that lets GitHub CLI commands pull credentials directly from your vault. Initialize it once per machine with:
+
+```bash
+op plugin init gh
+```
+
+When it prompts, choose the GitHub item that stores your personal access token (or any other credential you want `gh` to use). After initialization, you can log into GitHub with:
+
+```bash
+op run -- gh auth login --with-token "$(op item get 'GitHub Personal Access Token' --field token)"
+```
+
+That command keeps the token in memory only for the duration of the login. You can also embed the `op item get ...` invocation into your scripts or shell hooks instead of storing `GH_TOKEN` in a file.
