@@ -27,7 +27,7 @@ Complete these after the bootstrap, not before.
 
 - sign in to VS Code settings sync if you use it
 - restore snippets and custom settings if not managed in this repo
-- sign in to 1Password
+- install and sign in to the [1Password CLI](1password-cli.md) so you can fetch secrets on demand without storing them here
 - sign in to Chrome if you use browser sync
 
 ## Project Secrets
@@ -36,4 +36,3 @@ Complete these after the bootstrap, not before.
 - restore kube configs
 - restore VPN config
 - restore any local dev certificates
-
